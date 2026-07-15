@@ -1,0 +1,18 @@
+{%extends 'base.html'%}
+
+{%block content%}
+    <form method="POST" class="max-w-lg mx-auto mt-8 " >
+        {%csrf_token%}
+        <div class="mb-4 ">
+            <label for="{{form.food_item.id_for_label}}" >Food Item: </label>
+            {{form.food_item}}
+        </div>
+        <div class="mb-4 ">
+            <label for="{{form.calorie_count.id_for_label}}">Calorie Count: </label>
+            {{form.calorie_count}}
+        </div>
+        <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-red-600">Delete Food</button>
+    </form>
+
+    
+{%endblock%}

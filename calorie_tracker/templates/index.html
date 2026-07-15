@@ -1,0 +1,26 @@
+{%extends 'base.html'%}
+
+{%block content%}
+
+    
+
+    {%if foods %}
+    {%for food in foods%}
+    <div class="flex  gap-8">
+    <h2>{{food.food_item|upper}}</h2>
+    <p>{{food.calorie_count}}</p>
+    <a href="{%url 'update-food' food.id %}">Update</a>
+    <a href="{%url 'delete-food' food.id %}">Delete</a>
+    </div>
+    <hr>
+
+    <h2>Total Calories: {{food.calorie_count|count}}</h2>
+    {%endfor%}
+    {%else%}
+    <p>No Food Available</p>
+
+    {%endif%}
+
+
+    
+{%endblock%}
